@@ -19,11 +19,7 @@ int main() {
     dp[2] = arr[1] + arr[2];
   }
 
-  if (n >= 3) {
-    dp[3] = max(dp[1] + arr[3], arr[2] + arr[3]);
-  }
-
-  for (int i = 4; i <= n; i++) {
+  for (int i = 3; i <= n; i++) {
     dp[i] = max(dp[i - 3] + arr[i - 1] + arr[i], dp[i - 2] + arr[i]);
   }
 
