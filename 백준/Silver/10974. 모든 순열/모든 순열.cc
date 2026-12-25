@@ -13,27 +13,28 @@ void print() {
 
 void backtrack(int i, int idx) {
   ans[idx] = i;
-  visited[i] = true;
 
   if (idx == n) {
     print();
     cout << endl;
-    visited[i] = false;
     return;
   }
 
   for (int j = 1; j <= n; j++) {
     if (visited[j])
       continue;
+    visited[j] = true;
     backtrack(j, idx + 1);
+    visited[j] = false;
   }
-  visited[i] = false;
 }
 
 int main() {
   cin >> n;
   for (int i = 1; i <= n; i++) {
+    visited[i] = true;
     backtrack(i, 1);
+    visited[i] = false;
   }
 }
 
