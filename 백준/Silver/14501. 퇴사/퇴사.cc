@@ -1,29 +1,24 @@
-#include<iostream>
-#include<vector>
-#include<algorithm>
+#include <algorithm>
+#include <iostream>
+
 using namespace std;
-vector<int> t; vector<int> p;
-int n;
-static int dp[16]{0};
-void company(int);
-int main()
-{
-    
-    cin >> n;
-    t.resize(n+1);
-    p.resize(n+1);
-    for(int i = 1; i<=n; i++){
-        cin >> t[i] >> p[i];
-    }
-    for(int i = n; i>=1; i--){
-        company(i);
-    }
-   cout << dp[1] << "\n";
+
+int T[20];
+int p[20];
+int dp[20];
+
+int main() {
+  int n;
+  cin >> n;
+  for (int i = 1; i <= n; i++) {
+    cin >> T[i] >> p[i];
+  }
+
+  for (int i = 1; i <= n + 1; i++) {
+    dp[i] = max(dp[i], dp[i - 1]);
+    dp[i + T[i]] = max(dp[i + T[i]], dp[i] + p[i]);
+  }
+
+  cout << dp[n + 1] << endl;
 }
-void company(int i){
-    int m = dp[i+1];
-    if(i+t[i]-1<=n){
-        m = max(dp[i+t[i]]+p[i], dp[i+1]);
-    }
-    dp[i] = m;
-}
+// 0 0 0 0 0 50 60 80 90 90 90
