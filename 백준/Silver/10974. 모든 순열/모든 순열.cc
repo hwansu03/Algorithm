@@ -3,6 +3,7 @@ using namespace std;
 
 int n;
 int ans[9];
+bool visited[9];
 
 void print() {
   for (int i = 1; i <= n; i++) {
@@ -12,23 +13,21 @@ void print() {
 
 void backtrack(int i, int idx) {
   ans[idx] = i;
+  visited[i] = true;
 
   if (idx == n) {
     print();
     cout << endl;
+    visited[i] = false;
     return;
   }
 
   for (int j = 1; j <= n; j++) {
-
-    for (int k = 1; k <= idx; k++) {
-      if (ans[k] == j)
-        goto d;
-    }
+    if (visited[j])
+      continue;
     backtrack(j, idx + 1);
-  d: ;
-
   }
+  visited[i] = false;
 }
 
 int main() {
