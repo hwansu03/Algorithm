@@ -1,70 +1,71 @@
 #include <algorithm>
 #include <iostream>
-#include <string>
+#include <queue>
 #include <vector>
 
-// 재귀를 이용한 dfs로 풀어보기 목표
+
 using namespace std;
 
-int arr[25][25] = {
-    0,
-};
-bool visited[25][25] = {false};
-
-vector<int> ans;
+int arr[27][27];
+bool visited[27][27];
 int n;
-int cnt;
-void dfs(int a, int b) {
 
-  visited[a][b] = true;
-  cnt++;
+int x[4] = {-1, 0, 1, 0};
+int y[4] = {0, -1, 0, 1};
 
-  int x[4] = {-1, 0, 1, 0};
-  int y[4] = {0, -1, 0, 1};
+int ans[800];
+int idx = 1;
 
-  for (int i = 0; i < 4; i++) {
-    int a_x = a + x[i];
-    int b_y = b + y[i];
-    if (a_x < 0 || b_y < 0 || a_x >= n || b_y >= n)
-      continue;
-    if (arr[a_x][b_y] != 0 && visited[a_x][b_y] == false)
-      dfs(a_x, b_y);
-  }
-}
+void bfs(int p, int q) {
+  int c = 0;
+  queue<pair<int, int>> myqueue;
+  myqueue.push(pair(p, q));
+  c++;
+  while (!myqueue.empty()) {
+    int x1 = myqueue.front().first;
+    int y1 = myqueue.front().second;
+    myqueue.pop();
 
-int main() {
-  ios::sync_with_stdio(false);
-  cin.tie(NULL);
-  cin >> n;
-  string s;
-  for (int i = 0; i < n; i++) {
-    cin >> s;
-    for (int j = 0; j < n; j++) {
-      arr[i][j] = s[j] - '0';
-    }
-  }
+    int x2, y2;
+    for (int i = 0; i < 4; i++) {
+      x2 = x1 + x[i];
+      y2 = y1 + y[i];
 
-  for (int i = 0; i < n; i++) {
-    for (int j = 0; j < n; j++) {
-      if (arr[i][j] == 1 && visited[i][j] == false) {
-        cnt = 0;
-        dfs(i, j);
-        ans.push_back(cnt);
+      if (!visited[x2][y2] && arr[x2][y2] == 1) {
+        visited[x2][y2] = true;
+        myqueue.push(pair(x2, y2));
+        c++;
       }
     }
   }
+  ans[idx] = c;
+  idx++;
+}
 
-  /*cout << endl << endl;
-  for (int i = 0; i < n; i++) {
-    for (int j = 0; j < n; j++) {
-      cout << arr[i][j];
+int main() {
+  cin >> n;
+  string s;
+  for (int i = 1; i <= n; i++) {
+    cin >> s;
+    for (int j = 1; j <= n; j++) {
+      arr[i][j] = s[j - 1] - '0';
     }
-    cout << endl;
-  }*/
+  }
 
-  cout << ans.size() << endl;
-  sort(ans.begin(), ans.end());
-  for (int i = 0; i < ans.size(); i++) {
-    cout << ans[i] << endl;
+  int cnt = 0;
+
+  for (int i = 1; i <= n; i++) {
+    for (int j = 1; j <= n; j++) {
+      if (!visited[i][j] && arr[i][j] == 1) {
+        cnt++;
+        visited[i][j] = true;
+        bfs(i, j);
+      }
+    }
+  }
+  cout << cnt << '\n';
+  sort(ans + 1, ans + cnt + 1);
+  for (int i = 1; i <= cnt; i++) {
+    cout << ans[i] << '\n';
   }
 }
