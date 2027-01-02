@@ -1,31 +1,31 @@
 # [Silver I] 트리 순회 - 1991 
 
-[문제 링크](https://www.acmicpc.net/problem/1991) 
+[문제 링크](https://acmicpc.net/problem/1991) 
 
 ### 성능 요약
 
-메모리: 2020 KB, 시간: 0 ms
+메모리: 2064 KB, 시간: 1 ms, 언어: C++17
 
 ### 분류
 
-트리, 재귀
+재귀, 트리
 
 ### 제출 일자
 
-2026년 2월 13일 11:58:24
+2027년 01월 03일 00:48:24
 
 ### 문제 설명
 
 <p>이진 트리를 입력받아 전위 순회(preorder traversal), 중위 순회(inorder traversal), 후위 순회(postorder traversal)한 결과를 출력하는 프로그램을 작성하시오.</p>
 
-<p style="text-align: center;"><img alt="" src="https://www.acmicpc.net/JudgeOnline/upload/201007/trtr.png" style="height:220px; width:265px"></p>
+<p style="text-align: center;"><img alt="" src="https://acmicpc.net/JudgeOnline/upload/201007/trtr.png" style="height:220px; width:265px"></p>
 
 <p>예를 들어 위와 같은 이진 트리가 입력되면,</p>
 
 <ul>
-	<li>전위 순회한 결과 : ABDCEFG // (루트) (왼쪽 자식) (오른쪽 자식)</li>
-	<li>중위 순회한 결과 : DBAECFG // (왼쪽 자식) (루트) (오른쪽 자식)</li>
-	<li>후위 순회한 결과 : DBEGFCA // (왼쪽 자식) (오른쪽 자식) (루트)</li>
+<li>전위 순회한 결과 : ABDCEFG // (루트) (왼쪽 자식) (오른쪽 자식)</li>
+<li>중위 순회한 결과 : DBAECFG // (왼쪽 자식) (루트) (오른쪽 자식)</li>
+<li>후위 순회한 결과 : DBEGFCA // (왼쪽 자식) (오른쪽 자식) (루트)</li>
 </ul>
 
 <p>가 된다.</p>

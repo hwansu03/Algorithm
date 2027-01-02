@@ -1,56 +1,45 @@
 #include <iostream>
-#include <vector>
 using namespace std;
 
-char tree[27][3];
+char arr[27][3];
 
-void preorder(char a) {
-
-  if (a != '.')
-    cout << a;
-
-  if (a != '.')
-    preorder(tree[int(a) - 65][1]);
-
-  if (a != '.')
-    preorder(tree[int(a) - 65][2]);
+void preorder(char alpha) {
+  cout << alpha;
+  if (arr[alpha - 'A'][1] != '.')
+    preorder(arr[alpha - 'A'][1]);
+  if (arr[alpha - 'A'][2] != '.')
+    preorder(arr[alpha - 'A'][2]);
 }
 
-void Inorder(char a) {
-  if (a != '.')
-    Inorder(tree[int(a) - 65][1]);
-
-  if (a != '.')
-    cout << a;
-
-  if (a != '.')
-    Inorder(tree[int(a) - 65][2]);
+void inorder(char alpha) {
+  if (arr[alpha - 'A'][1] != '.')
+    inorder(arr[alpha - 'A'][1]);
+  cout << alpha;
+  if (arr[alpha - 'A'][2] != '.')
+    inorder(arr[alpha - 'A'][2]);
 }
 
-void postorder(char a) {
-  if (a != '.')
-    postorder(tree[int(a) - 65][1]);
-
-  if (a != '.')
-    postorder(tree[int(a) - 65][2]);
-
-  if (a != '.')
-    cout << a;
+void postorder(char alpha) {
+  if (arr[alpha - 'A'][1] != '.')
+    postorder(arr[alpha - 'A'][1]);
+  if (arr[alpha - 'A'][2] != '.')
+    postorder(arr[alpha - 'A'][2]);
+  cout << alpha;
 }
 
 int main() {
   int n;
   cin >> n;
-  for (int i = 0; i < n; i++) {
-    char a, b, c;
-    cin >> a >> b >> c;
-    tree[int(a) - 65][1] = b;
-    tree[int(a) - 65][2] = c;
+  char word1, word2, word3;
+  for (int i = 1; i <= n; i++) {
+    cin >> word1 >> word2 >> word3;
+    arr[int(word1) - 'A'][1] = word2;
+    arr[int(word1) - 'A'][2] = word3;
   }
-
   preorder('A');
   cout << endl;
-  Inorder('A');
+  inorder('A');
   cout << endl;
   postorder('A');
+  cout << endl;
 }
