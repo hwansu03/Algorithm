@@ -4,43 +4,45 @@
 
 using namespace std;
 
-stack<int> mystack1;
+stack<int> mystack;
 vector<char> ans;
-vector<int> arr;
-
+int arr[100001];
 int main() {
   int n;
   cin >> n;
-  int num;
-  bool pos = true;
 
-  for (int i = 0; i < n; i++) {
-    cin >> num;
-    arr.push_back(num);
+  for (int i = 1; i <= n; i++) {
+    cin >> arr[i];
   }
 
-  int tmp = 0;
+  int num = 1;
+  int k = 1;
+  bool pos = true;
+  mystack.push(1);
 
-  for (int i = 0; i < n; i++) {
-    while (tmp < arr[i]) {
+  while (k <= n) {
+
+    while (arr[k] >= num) {
       ans.push_back('+');
-      mystack1.push(++tmp);
+      mystack.push(num++);
     }
 
-    if (mystack1.top() == arr[i]) {
-      ans.push_back('-');
-      mystack1.pop();
-    } else {
+    if (mystack.empty() || mystack.top() != arr[k]) {
       pos = false;
       break;
     }
+
+    mystack.pop();
+    ans.push_back('-');
+    k++;
   }
 
   if (!pos)
     cout << "NO";
-  else
-    for (int i = 0; i < ans.size(); i++) {
-      cout << ans[i] << '\n';
+  else {
+    for (char &elements : ans) {
+      cout << elements << '\n';
     }
+  }
 }
-// 앞에 더 큰거 뒤에 덜 큰게 있으면 안됨
+// num 1 2 3
